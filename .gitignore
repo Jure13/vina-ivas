@@ -47,10 +47,11 @@ next-env.d.ts
 
 certificates
 
-# database
-data/*.sqlite
-data/*.sqlite-shm
-data/*.sqlite-wal
+# database (holds customer orders, never commit)
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
 
 # logs
 logs/
@@ -60,9 +61,10 @@ logs/
 .pm2/
 
 # backups
-backups/ecosystem.config.js
+backups/
 
-ecosystem.config.js
+# server config (holds passwords, never commit)
+ecosystem.config.js*
 
 # deploy
 DEPLOY.md
